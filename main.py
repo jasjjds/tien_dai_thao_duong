@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 from data_cleaner import NHANESDataCleaner
 from ordinal_model import PureOrdinalLogisticRegression
+from visualizer import CorrelationVisualizer
 
 
 def load_dataset(csv_path="dataset.csv") -> pd.DataFrame:
@@ -62,6 +63,17 @@ def main():
     feature_names = list(X_all_df.columns)
 
     print(f"[*] Tổng số đặc trưng lâm sàng đưa vào mô hình: {len(feature_names)}")
+
+    # 2.5. Trực quan hóa Ma trận tương quan (Correlation Heatmap)
+    visualizer = CorrelationVisualizer(figsize=(16, 13), dpi=300, cmap="coolwarm")
+    corr_matrix = visualizer.plot_heatmap(
+        X_all_df,
+        y_all,
+        target_name="Diabetes_Status",
+        output_path="correlation_heatmap.png",
+        title="Correlation Heatmap of Processed Features",
+        show=False
+    )
 
     # 3. Chia tập Train (80%) và Test (20%)
     np.random.seed(42)
